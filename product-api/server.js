@@ -1,14 +1,12 @@
-const express = require("express");
+const app = require("./app");
+const config = require("./config/config");
+const connectDB = require("./config/db");
 
-const app = express();
-const PORT = 3000;
+const startServer = async () => {
+  await connectDB();
+  app.listen(config.port, () => {
+   console.log(`Server chal raha hai: http://localhost:${config.port} (${config.nodeEnv})`);
+  });
+};
 
-// Home route
-app.get("/", (req, res) => {
-  res.send("Hello! Mera pehla Express server chal raha hai 🚀");
-});
-
-// Server start
-app.listen(PORT, () => {
-  console.log(`Server chal raha hai: http://localhost:${PORT}`);
-});
+startServer();
